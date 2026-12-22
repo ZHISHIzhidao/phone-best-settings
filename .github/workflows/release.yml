@@ -30,13 +30,38 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Set up Android SDK (use runner preinstalled SDK)
+        run: |
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          if [ ! -d "$SDK" ]; then
+            echo "::error::Android SDK directory not found: $SDK"
+            exit 1
+          fi
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK" >> "$GITHUB_ENV"
+          for d in "$SDK/cmdline-tools/latest/bin" "$SDK/cmdline-tools/bin" "$SDK/tools/bin"; do
+            if [ -x "$d/sdkmanager" ]; then
+              echo "$d" >> "$GITHUB_PATH"
+              break
+            fi
+          done
+          echo "SDK contents:"; ls "$SDK"
+          echo "build-tools:"; ls "$SDK/build-tools" 2>/dev/null || true
+          echo "platforms:"; ls "$SDK/platforms" 2>/dev/null || true
 
       - name: Install Android platform & build-tools
         run: |
+          SDK="$ANDROID_HOME"
+          if [ -x "$SDK/build-tools/34.0.0/aapt2" ] && [ -f "$SDK/platforms/android-34/android.jar" ]; then
+            echo "android-34 与 build-tools 34.0.0 已预装，跳过安装"
+            exit 0
+          fi
+          if ! command -v sdkmanager >/dev/null 2>&1; then
+            echo "::error::sdkmanager not found"
+            exit 1
+          fi
           yes | sdkmanager --licenses > /dev/null 2>&1 || true
-          sdkmanager "platforms;android-34" "build-tools;34.0.0"
+          sdkmanager --install "platforms;android-34" "build-tools;34.0.0"
 
       - name: Install Python dependencies
         run: python3 -m pip install --quiet pillow numpy

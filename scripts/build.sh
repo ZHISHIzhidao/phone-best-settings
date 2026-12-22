@@ -15,7 +15,8 @@ PLATFORM_JAR="${PLATFORM_JAR:-$SDK/platforms/android-34/android.jar}"
 
 VERSION_NAME="${VERSION_NAME:-$(cat "$ROOT/VERSION" 2>/dev/null || echo 1.0.0)}"
 VERSION_NAME="$(echo "$VERSION_NAME" | tr -d '[:space:]')"
-VERSION_CODE="${VERSION_CODE:-1}"
+VERSION_CODE="${VERSION_CODE:-$(echo "$VERSION_NAME" | awk -F. '{printf "%d%02d%02d", $1, $2, $3}')}"
+[ -n "$VERSION_CODE" ] && [ "$VERSION_CODE" != "000" ] || VERSION_CODE=1
 APK_NAME="PhoneBestSettings-v${VERSION_NAME}.apk"
 
 KS_DIR="$ROOT/signing"
