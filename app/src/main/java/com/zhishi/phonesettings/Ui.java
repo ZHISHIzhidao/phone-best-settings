@@ -155,9 +155,23 @@ public final class Ui {
     }
 
     public static View hline(Context c) {
-        View v = new View(c);
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Math.max(1, dp(c, 1)));
+        final int h = Math.max(1, dp(c, 1));
+        // 普通 View 在 WRAP_CONTENT 下默认会按 AT_MOST 撑满父容器剩余高度；
+        // 分隔线必须固定为自己声明的 1dp，否则会把下方内容挤出屏幕。
+        View v = new View(c) {
+            @Override
+            protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
+                int w = getDefaultSize(getSuggestedMinimumWidth(), widthMeasureSpec);
+                int mode = MeasureSpec.getMode(heightMeasureSpec);
+                int size = MeasureSpec.getSize(heightMeasureSpec);
+                int measuredH = (mode == MeasureSpec.EXACTLY) ? size : Math.min(h, size);
+                if (mode == MeasureSpec.UNSPECIFIED) measuredH = h;
+                setMeasuredDimension(w, measuredH);
+            }
+        };
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, h);
         v.setLayoutParams(lp);
+        v.setMinimumHeight(h);
         v.setBackgroundColor(STROKE);
         return v;
     }

@@ -22,7 +22,7 @@
 
 ## 下载
 
-- 前往 [Releases](../../releases) 下载最新 `PhoneBestSettings-v1.0.1.apk` 安装（由 GitHub Actions 自动构建并上传）。
+- 前往 [Releases](../../releases) 下载最新 `PhoneBestSettings-v1.0.2.apk` 安装（由 GitHub Actions 自动构建并上传）。
 - 支持 Android 7.0（API 24）及以上。
 
 ## 界面结构
@@ -82,13 +82,13 @@
 # 环境要求：JDK 11+、Android SDK（platforms;android-34、build-tools;34.0.0）、python3、Pillow、numpy
 export ANDROID_HOME=$HOME/android-sdk
 bash scripts/build.sh
-# 产物：dist/PhoneBestSettings-v1.0.1.apk
+# 产物：dist/PhoneBestSettings-v1.0.2.apk
 ```
 
 - `tools/gen_data.py`：由 `tools/items_data.py`（汇总 `items_part1.py` + `items_part2.py`）与 `tools/models_data.py` 生成并校验 `app/src/main/assets/data.json`（校验字段、分类、重复 ID 等）。`data.json` 是构建产物，不入库。
 - `tools/gen_icon.py`：生成各密度 PNG 启动图标（构建产物，不入库）。
 - 签名：`signing/release.keystore.b64` 是项目自签名密钥（别名 `phonesettings`，口令 `phonebestsettings`）的 Base64 文本，构建时解码为 `signing/release.keystore`；仅用于保证各版本签名一致、可覆盖升级，欢迎自行替换为自己的密钥。
-- 版本号：`VERSION` 文件（APK versionCode 由版本号自动换算，如 1.0.1 → 10001）。
+- 版本号：`VERSION` 文件（APK versionCode 由版本号自动换算，如 1.0.2 → 10002）。
 - CI：`.github/workflows/release.yml` 在 PR / 手动触发时仅构建；推送 `VERSION` 或 `v*` 标签时自动构建并创建 / 更新对应 GitHub Release，上传 APK 资产。
 
 ## 项目结构
