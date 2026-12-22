@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- 闪电主体 -->
+    <path
+        android:fillColor="#FF07131F"
+        android:pathData="M61,26 L40,58 L53,58 L46,84 L70,48 L56,48 Z" />
+    <!-- 四角小火花 -->
+    <path
+        android:fillColor="#CCFFFFFF"
+        android:pathData="M34,32 m-2.6,0 a2.6,2.6 0,1 1,5.2 0 a2.6,2.6 0,1 1,-5.2 0" />
+    <path
+        android:fillColor="#CCFFFFFF"
+        android:pathData="M75,72 m-2,0 a2,2 0,1 1,4 0 a2,2 0,1 1,-4 0" />
+</vector>

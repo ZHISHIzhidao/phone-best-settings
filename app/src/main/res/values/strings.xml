@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">手机最强设置</string>
+    <color name="bg">#FF0B1020</color>
+    <color name="bg_top">#FF101A33</color>
+    <color name="accent">#FF22D3EE</color>
+    <color name="text_primary">#FFF2F5FA</color>
+</resources>

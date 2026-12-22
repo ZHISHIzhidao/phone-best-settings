@@ -1,0 +1,22 @@
+# 构建产物
+build/
+dist/
+__pycache__/
+*.pyc
+*.log
+.idsig
+
+# 由 tools/gen_data.py 与 tools/gen_icon.py 在构建时生成的产物
+app/src/main/assets/data.json
+app/src/main/res/mipmap-*/ic_launcher.png
+docs/icon.png
+docs/icon-master.png
+
+# 由 signing/release.keystore.b64 解码得到的二进制密钥
+signing/release.keystore
+
+# 编辑器与系统
+.DS_Store
+.idea/
+*.iml
+local.properties
