@@ -2,9 +2,9 @@
 
 > 全机型 · 手机 / 平板 · 一键最优设置清单
 
-**手机最强设置** 是一款纯本地、零权限、不联网的安卓工具应用：从 **19 个品牌、785 款手机与平板** 中选择你的机型（或一键自动识别本机系统），即可获得对应系统的完整优化清单——覆盖 **性能流畅、游戏、续航省电、显示屏幕、网络信号、隐私广告、电池健康、相机、音频、平板专属** 等场景。
+**手机最强设置** 是一款纯本地、零权限、不联网的安卓工具应用：从 **19 个品牌、786 款手机与平板** 中选择你的机型（或一键自动识别本机系统），即可获得对应系统的完整优化清单——覆盖 **性能流畅、游戏、续航省电、显示屏幕、网络信号、隐私广告、电池健康、相机、音频、平板专属** 等场景。
 
-其中 **小米 11 / 11 青春活力版 / 11 Pro / 11 Ultra、OPPO A5、三星 Galaxy Note 7** 六款机型默认进入专属的 **防爆炸模式** 清单（控温、限充满、拒绝劣质充电器、鼓包/异常发热应急处理等）。
+其中 **小米 11 / 11 青春活力版 / 11 Pro / 11 Ultra、OPPO A5、三星 Galaxy Note 7（原版 / 改装版）** 七款机型默认进入专属的 **防爆炸模式** 清单（控温、限充满、拒绝劣质充电器、鼓包/异常发热应急处理等）。
 
 每条设置都给出 **推荐值 + 设置路径 + 原因 + 设置内搜索词**，能跳转的直接点「打开设置」，不能跳转的一键复制路径与搜索词；进阶条目附带 ADB 命令一键复制；做完勾选，进度自动保存。
 
@@ -15,9 +15,9 @@
 ## 功能特性
 
 - 🎯 **一键匹配我的机型**：读取 `Build.BRAND / MANUFACTURER / MODEL`，自动识别品牌与系统（澎湃OS、HarmonyOS、MagicOS、ColorOS、OriginOS、One UI、Flyme、RedMagic OS、MyOS、ZUI、原生 Android、iOS / iPadOS），未精确命中型号时按同品牌系统匹配。
-- 📱 **全机型任选**：19 个品牌、785 款机型，手机与平板分开筛选、支持搜索。
-- 🛡 **防爆炸模式**：小米 11、小米 11 青春活力版、小米 11 Pro、小米 11 Ultra、OPPO A5、三星 Galaxy Note 7 六款机型切换为专属防爆炸清单（按澎湃OS / ColorOS / One UI 分别定制，共 34 条安全充电与控温设置）。
-- 🗂 **15 套设置库 · 319 条设置项**（12 套系统 + 3 套防爆炸模式）：每条含推荐值、路径、原因、搜索词；支持全文搜索与分类筛选。
+- 📱 **全机型任选**：19 个品牌、786 款机型，手机与平板分开筛选、支持搜索。
+- 🛡 **防爆炸模式**：小米 11、小米 11 青春活力版、小米 11 Pro、小米 11 Ultra、OPPO A5、三星 Galaxy Note 7（原版 / 改装版）七款机型切换为专属防爆炸清单（按澎湃OS / ColorOS / Note 7 原版 / Note 7 改装版分别定制，共 45 条安全充电与控温设置）。
+- 🗂 **16 套设置库 · 330 条设置项**（12 套系统 + 4 套防爆炸模式）：每条含推荐值、路径、原因、搜索词；支持全文搜索与分类筛选。
 - ⚙️ **快捷落地**：按条目跳转到对应的系统设置页（开发者选项 / 显示 / 电池 / WLAN / 隐私 / 应用 / 存储 / 位置等），失败自动回退到设置首页并提示搜索词。
 - ✅ **进度持久化**：勾选状态按系统保存，可随时重置。
 - 🧰 **进阶可选**：动画缩放三件套等 ADB 命令可一键复制（不需要 ADB 也能用，应用本身不执行任何命令）。
@@ -25,7 +25,7 @@
 
 ## 下载
 
-- 前往 [Releases](../../releases) 下载最新 `PhoneBestSettings-v1.0.3.apk` 安装（由 GitHub Actions 自动构建并上传）。
+- 前往 [Releases](../../releases) 下载最新 `PhoneBestSettings-v1.0.4.apk` 安装（由 GitHub Actions 自动构建并上传）。
 - 支持 Android 7.0（API 24）及以上。
 
 ## 界面结构
@@ -48,7 +48,7 @@
 | 真我 realme | realme UI | 24 | 1 | 27 |
 | vivo | OriginOS | 66 | 8 | 27 |
 | iQOO | OriginOS（iQOO） | 42 | 6 | 27 |
-| 三星 Galaxy | One UI | 62 | 22 | 24 |
+| 三星 Galaxy | One UI | 63 | 22 | 24 |
 | 魅族 | Flyme | 21 | 0 | 20 |
 | 红魔 REDMAGIC | RedMagic OS | 23 | 4 | 23 |
 | 努比亚 | MyOS | 16 | 0 | 19 |
@@ -70,7 +70,8 @@
 | --- | --- | ---: |
 | 小米 11、小米 11 青春活力版、小米 11 Pro、小米 11 Ultra | 防爆炸模式（澎湃OS） | 11 |
 | OPPO A5 | 防爆炸模式（ColorOS） | 12 |
-| 三星 Galaxy Note 7 | 防爆炸模式（One UI） | 11 |
+| 三星 Galaxy Note 7（原版，原装电池缺陷批次） | 防爆炸模式（Note 7 原版） | 11 |
+| 三星 Galaxy Note 7（改装版，已更换 / 改装电池） | 防爆炸模式（Note 7 改装版） | 11 |
 
 选取这些机型后，设置清单自动切换为对应防爆炸设置库；其他同品牌机型不受影响。
 
@@ -97,13 +98,13 @@
 # 环境要求：JDK 11+、Android SDK（platforms;android-34、build-tools;34.0.0）、python3、Pillow、numpy
 export ANDROID_HOME=$HOME/android-sdk
 bash scripts/build.sh
-# 产物：dist/PhoneBestSettings-v1.0.3.apk
+# 产物：dist/PhoneBestSettings-v1.0.4.apk
 ```
 
-- `tools/gen_data.py`：由 `tools/items_data.py`（汇总 `items_part1.py` + `items_part2.py` + `items_explosion.py`）、`tools/models_data.py` 与 `tools/models_patch.py`（追加防爆炸机型映射）生成并校验 `app/src/main/assets/data.json`（校验字段、分类、重复 ID 等）。`data.json` 是构建产物，不入库。
+- `tools/gen_data.py`：由 `tools/items_data.py`（汇总 `items_part1.py` + `items_part2.py` + `items_explosion.py` + `items_note7.py`）、`tools/models_data.py` 与 `tools/models_patch.py`（追加防爆炸机型映射）生成并校验 `app/src/main/assets/data.json`（校验字段、分类、重复 ID 等）。`data.json` 是构建产物，不入库。
 - `tools/gen_icon.py`：生成各密度 PNG 启动图标（构建产物，不入库）。
 - 签名：`signing/release.keystore.b64` 是项目自签名密钥（别名 `phonesettings`，口令 `phonebestsettings`）的 Base64 文本，构建时解码为 `signing/release.keystore`；仅用于保证各版本签名一致、可覆盖升级，欢迎自行替换为自己的密钥。
-- 版本号：`VERSION` 文件（APK versionCode 由版本号自动换算，如 1.0.3 → 10003）。
+- 版本号：`VERSION` 文件（APK versionCode 由版本号自动换算，如 1.0.4 → 10004）。
 - CI：`.github/workflows/release.yml` 在 PR / 手动触发时仅构建；推送 `VERSION` 或 `v*` 标签时自动构建并创建 / 更新对应 GitHub Release，上传 APK 资产。
 
 ## 项目结构
@@ -123,9 +124,10 @@ phone-best-settings/
 │   ├── items_part1.py              # 设置库源数据：条目辅助函数 + 澎湃OS / HarmonyOS / MagicOS / ColorOS
 │   ├── items_part2.py              # 设置库源数据：OriginOS / One UI / Flyme / RedMagic OS / MyOS / ZUI / 原生 Android / iOS
 │   ├── items_data.py               # 设置库汇总入口
-│   ├── items_explosion.py          # 防爆炸模式：澎湃OS / ColorOS / One UI 三套专属设置库
+│   ├── items_explosion.py          # 防爆炸模式：澎湃OS / ColorOS 专属设置库
+│   ├── items_note7.py              # 防爆炸模式：三星 Note 7 原版 / 改装版两套专属设置库
 │   ├── models_data.py              # 19 个品牌、783 款基础机型源数据
-│   ├── models_patch.py             # 追加 2 款机型并为 6 款机型绑定防爆炸 profile
+│   ├── models_patch.py             # 追加 3 款机型并为 7 款机型绑定防爆炸 profile
 │   ├── gen_data.py                 # 数据生成 + 校验
 │   └── gen_icon.py                 # 图标生成
 ├── scripts/build.sh                # 一键构建脚本
