@@ -7,6 +7,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from items_data import PROFILES  # noqa: E402
 from models_data import BRANDS  # noqa: E402
+import models_patch  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "app", "src", "main", "assets", "data.json")
@@ -55,8 +56,10 @@ def validate(profiles, brands):
         names = set()
         for m in b["models"]:
             total_models += 1
-            if len(m) != 2 or m[1] not in ("p", "t") or not m[0].strip():
+            if len(m) not in (2, 3) or m[1] not in ("p", "t") or not m[0].strip():
                 errors.append(f"brand {b['id']}: bad model {m}")
+            elif len(m) == 3 and m[2] not in profiles:
+                errors.append(f"brand {b['id']}/{m[0]}: unknown model profile {m[2]}")
             if m[0] in names:
                 errors.append(f"brand {b['id']}: duplicate model {m[0]}")
             names.add(m[0])
@@ -64,6 +67,7 @@ def validate(profiles, brands):
 
 
 def main():
+    models_patch.apply(BRANDS)
     errors, total_items, total_models = validate(PROFILES, BRANDS)
     if errors:
         print("VALIDATION ERRORS:")
