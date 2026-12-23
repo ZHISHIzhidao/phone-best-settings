@@ -15,15 +15,14 @@ EXPLOSION_OVERRIDES = {
     "oppo": {
         "OPPO A5": "explosion_coloros",
     },
-    "samsung": {
-        "三星 Galaxy Note 7": "explosion_oneui",
-    },
 }
 
-# 品牌 id -> 需要追加的机型 [(名称, 类型 p/t)]
+# 品牌 id -> 需要追加的机型 [[名称, 类型 p/t, 专属 profile id?]]
 EXTRA_MODELS = {
-    "xiaomi": [("小米 11 青春活力版", "p")],
-    "samsung": [("三星 Galaxy Note 7", "p")],
+    "samsung": [
+        ["三星 Galaxy Note 7（原版）", "p", "explosion_oneui_original"],
+        ["三星 Galaxy Note 7（改装版）", "p", "explosion_oneui_modified"],
+    ],
 }
 
 
@@ -42,6 +41,6 @@ def apply(brands):
     for bid, extra in EXTRA_MODELS.items():
         b = by_id[bid]
         existing = {m[0] for m in b["models"]}
-        for name, kind in extra:
-            if name not in existing:
-                b["models"].append([name, kind])
+        for entry in extra:
+            if entry[0] not in existing:
+                b["models"].append(list(entry))
