@@ -36,6 +36,8 @@ public class Data {
     public static class Model {
         public String name;
         public boolean tablet;
+        /** 机型专属设置库 id；为空时沿用品牌默认设置库。 */
+        public String profileId;
     }
 
     public static class Brand {
@@ -63,6 +65,12 @@ public class Data {
         public int modelIndex = -1;
 
         public Profile profile(Map<String, Profile> profiles) {
+            if (brand != null && modelIndex >= 0 && modelIndex < brand.models.size()) {
+                String pid = brand.models.get(modelIndex).profileId;
+                if (pid != null && !pid.isEmpty() && profiles.containsKey(pid)) {
+                    return profiles.get(pid);
+                }
+            }
             return profiles.get(brand.profileId);
         }
     }
@@ -147,6 +155,7 @@ public class Data {
                     Model md = new Model();
                     md.name = m.getString(0);
                     md.tablet = "t".equals(m.optString(1, "p"));
+                    md.profileId = m.length() > 2 ? m.optString(2, "") : "";
                     b.models.add(md);
                 }
                 brands.add(b);
