@@ -89,7 +89,8 @@ jobs:
           body: |
             ## 手机最强设置 ${{ github.ref_type == 'tag' && github.ref_name || format('v{0}', steps.v.outputs.version) }}
 
-            - 全机型设置清单 APK：19 个品牌、783 款手机 / 平板、12 套系统、285 条设置项
+            - 全机型设置清单 APK：19 个品牌、785 款手机 / 平板、15 套设置库、319 条设置项
+            - 防爆炸模式：小米 11 / 11 青春活力版 / 11 Pro / 11 Ultra、OPPO A5、三星 Galaxy Note 7 六款机型专属安全充电与控温清单（34 条）
             - 支持 Android 7.0（API 24）及以上；零权限、不联网、不收集数据
             - 下载下方 `PhoneBestSettings-*.apk` 安装即可，完整说明见仓库 README
           files: dist/*.apk
