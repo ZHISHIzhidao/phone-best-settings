@@ -105,6 +105,9 @@ fi
   --out "$DIST/$APK_NAME" "$BUILD/aligned.apk"
 
 echo "==> [8/8] 校验"
-"$BT/apksigner" verify --verbose --print-certs "$DIST/$APK_NAME" | head -n 12
-"$BT/aapt2" dump badging "$DIST/$APK_NAME" | head -n 8
+# 先写入文件再 head，避免 set -o pipefail 下上游收到 SIGPIPE 导致脚本以 141 退出
+"$BT/apksigner" verify --verbose --print-certs "$DIST/$APK_NAME" > "$BUILD/verify.txt"
+head -n 12 "$BUILD/verify.txt"
+"$BT/aapt2" dump badging "$DIST/$APK_NAME" > "$BUILD/badging.txt"
+head -n 8 "$BUILD/badging.txt"
 echo "APK: $DIST/$APK_NAME ($(du -h "$DIST/$APK_NAME" | cut -f1))"
